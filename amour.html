@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Toi, Mon Amour 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Particules flottantes de coeurs */
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* Page de verrouillage */
+        .lock-screen {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .lock-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .lock-screen h2 {
+            color: #764ba2;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .lock-screen p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        #code-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            text-align: center;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            transition: all 0.3s;
+        }
+
+        #code-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 20px rgba(118, 75, 162, 0.3);
+        }
+
+        .unlock-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.6);
+        }
+
+        .unlock-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .error-message.show {
+            opacity: 1;
+        }
+
+        /* Page du message d'amour */
+        .love-message {
+            display: none;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: revealMessage 1.5s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes revealMessage {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotateY(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        .love-message h1 {
+            color: #e74c3c;
+            font-size: 42px;
+            margin-bottom: 30px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10%, 30% {
+                transform: scale(1.1);
+            }
+            20%, 40% {
+                transform: scale(1);
+            }
+        }
+
+        .message-text {
+            color: #333;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .message-text p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #764ba2;
+            font-size: 20px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        /* Bouquet de fleurs animé */
+        .flower-bouquet {
+            margin: 40px auto;
+            position: relative;
+            width: 300px;
+            height: 350px;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 0;
+            animation: growFlower 2s ease-out forwards;
+            transform-origin: bottom center;
+        }
+
+        @keyframes growFlower {
+            from {
+                transform: scale(0) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .stem {
+            width: 4px;
+            height: 180px;
+            background: linear-gradient(to bottom, #2ecc71, #27ae60);
+            margin: 0 auto;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: #2ecc71;
+            border-radius: 50%;
+            transform-origin: right center;
+        }
+
+        .leaf.left {
+            left: -25px;
+            top: 60px;
+            transform: rotate(-30deg);
+        }
+
+        .leaf.right {
+            right: -25px;
+            top: 100px;
+            transform: rotate(30deg);
+        }
+
+        .bloom {
+            width: 80px;
+            height: 80px;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .petal {
+            position: absolute;
+            width: 35px;
+            height: 45px;
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            animation: petalBloom 1s ease-out forwards;
+        }
+
+        @keyframes petalBloom {
+            from {
+                transform: scale(0) rotate(0deg);
+            }
+            to {
+                transform: scale(1) rotate(var(--rotation));
+            }
+        }
+
+        .flower:nth-child(1) { left: 50px; animation-delay: 0.2s; }
+        .flower:nth-child(2) { left: 110px; animation-delay: 0.4s; }
+        .flower:nth-child(3) { left: 170px; animation-delay: 0.6s; }
+        .flower:nth-child(4) { left: 80px; animation-delay: 0.8s; }
+        .flower:nth-child(5) { left: 140px; animation-delay: 1s; }
+
+        /* Couleurs des fleurs */
+        .flower:nth-child(1) .petal { background: #e74c3c; }
+        .flower:nth-child(2) .petal { background: #ff69b4; }
+        .flower:nth-child(3) .petal { background: #ff1493; }
+        .flower:nth-child(4) .petal { background: #ff6b9d; }
+        .flower:nth-child(5) .petal { background: #c44569; }
+
+        .center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #f39c12;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lock-screen, .love-message {
+                padding: 40px 25px;
+            }
+
+            .lock-screen h2 {
+                font-size: 24px;
+            }
+
+            .love-message h1 {
+                font-size: 32px;
+            }
+
+            .message-text {
+                font-size: 16px;
+            }
+
+            .flower-bouquet {
+                width: 250px;
+                height: 300px;
+                transform: scale(0.9);
+            }
+
+            #code-input {
+                font-size: 20px;
+                letter-spacing: 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lock-icon {
+                font-size: 60px;
+            }
+
+            .lock-screen h2 {
+                font-size: 20px;
+            }
+
+            .love-message h1 {
+                font-size: 28px;
+            }
+
+            .message-text {
+                font-size: 15px;
+            }
+
+            .flower-bouquet {
+                transform: scale(0.75);
+            }
+        }
+
+        /* Scrollbar personnalisée */
+        .love-message::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .love-message::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .love-message::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+
+        /* Animation de confettis */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #e74c3c;
+            position: absolute;
+            animation: confettiFall 3s linear;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particules de coeurs en arrière-plan -->
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <div class="container">
+        <!-- Écran de verrouillage -->
+        <div class="lock-screen" id="lockScreen">
+            <div class="lock-icon">🔒</div>
+            <h2>Un Message Spécial T'attend...</h2>
+            <p>Entre le code secret pour déverrouiller ton cadeau 💝</p>
+            <input 
+                type="text" 
+                id="code-input" 
+                placeholder="_ _ _ _ _ _ _ _" 
+                maxlength="8"
+                autocomplete="off"
+            >
+            <button class="unlock-btn" onclick="unlockMessage()">
+                Déverrouiller ❤️
+            </button>
+            <div class="error-message" id="errorMessage">
+                Code incorrect... Réessaye mon amour 💕
+            </div>
+        </div>
+
+        <!-- Message d'amour -->
+        <div class="love-message" id="loveMessage">
+            <h1>💖 Pour Toi, Mon Amour Éternel 💖</h1>
+            
+            <div class="message-text">
+                <p>
+                    Mon amour, voilà déjà plus de 4 années que nos chemins se sont croisés, 
+                    et depuis ce jour magique du 17 novembre 2021, ma vie n'a plus jamais été la même. 
+                    Tu es la lumière qui illumine mes journées, la chaleur qui réchauffe mes nuits, 
+                    et la mélodie qui fait chanter mon cœur.
+                </p>
+                
+                <p>
+                    Chaque moment passé à tes côtés est un trésor précieux que je chéris au plus 
+                    profond de mon âme. Ton sourire est capable de transformer mes pires journées 
+                    en instants de pur bonheur. Ta présence est mon refuge, ton amour est ma force, 
+                    et tes bras sont mon paradis sur terre.
+                </p>
+                
+                <p>
+                    Ces 4 années ensemble ont été une aventure extraordinaire remplie de rires, 
+                    de complicité, de tendresse et d'amour inconditionnel. Nous avons traversé 
+                    des tempêtes et célébré des victoires, mais à chaque instant, tu as été 
+                    ma roche, mon pilier, ma raison de croire en nous.
+                </p>
+                
+                <p>
+                    Tu es bien plus qu'une simple histoire d'amour, tu es mon âme sœur, 
+                    ma meilleure amie, ma confidente et ma complice de vie. Avec toi, 
+                    chaque jour est une nouvelle page d'un conte de fées que j'ai la chance de vivre.
+                </p>
+                
+                <p>
+                    En cette Saint-Valentin 2026, je veux que tu saches que mon amour pour toi 
+                    grandit chaque jour un peu plus. Tu es la plus belle chose qui me soit jamais 
+                    arrivée, et je te promets de continuer à t'aimer, te chérir et te respecter 
+                    pour tous les jours à venir.
+                </p>
+                
+                <p style="text-align: center; font-size: 24px; color: #e74c3c; font-weight: bold;">
+                    Je t'aime plus que les mots ne pourront jamais l'exprimer. 
+                    Tu es mon pour toujours. 💕✨
+                </p>
+            </div>
+
+            <!-- Bouquet de fleurs animé -->
+            <div class="flower-bouquet">
+                <div class="flower">
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                    <div class="bloom">
+                        <div class="petal" style="--rotation: 0deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 72deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 144deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 216deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 288deg; top: 0; left: 22px;"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                
+                <div class="flower">
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                    <div class="bloom">
+                        <div class="petal" style="--rotation: 0deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 72deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 144deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 216deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 288deg; top: 0; left: 22px;"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                
+                <div class="flower">
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                    <div class="bloom">
+                        <div class="petal" style="--rotation: 0deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 72deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 144deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 216deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 288deg; top: 0; left: 22px;"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                
+                <div class="flower">
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                    <div class="bloom">
+                        <div class="petal" style="--rotation: 0deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 72deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 144deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 216deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 288deg; top: 0; left: 22px;"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                
+                <div class="flower">
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                    <div class="bloom">
+                        <div class="petal" style="--rotation: 0deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 72deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 144deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 216deg; top: 0; left: 22px;"></div>
+                        <div class="petal" style="--rotation: 288deg; top: 0; left: 22px;"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="signature">
+                Avec tout mon amour, pour toujours<br>
+                💝 Ton Amour Éternel 💝
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Code secret
+        const SECRET_CODE = "17112021";
+
+        // Créer les particules de coeurs en arrière-plan
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsBackground');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💝', '💓'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = (15 + Math.random() * 10) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Fonction de déverrouillage
+        function unlockMessage() {
+            const codeInput = document.getElementById('code-input');
+            const errorMessage = document.getElementById('errorMessage');
+            const lockScreen = document.getElementById('lockScreen');
+            const loveMessage = document.getElementById('loveMessage');
+            
+            if (codeInput.value === SECRET_CODE) {
+                // Code correct
+                lockScreen.style.animation = 'fadeOut 0.8s ease-out forwards';
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    loveMessage.style.display = 'block';
+                    createConfetti();
+                }, 800);
+            } else {
+                // Code incorrect
+                errorMessage.classList.add('show');
+                codeInput.style.borderColor = '#e74c3c';
+                codeInput.value = '';
+                
+                // Vibration si supporté
+                if (navigator.vibrate) {
+                    navigator.vibrate(200);
+                }
+                
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                    codeInput.style.borderColor = '#667eea';
+                }, 2000);
+            }
+        }
+
+        // Animation fadeOut
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Permettre de valider avec Entrée
+        document.getElementById('code-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                unlockMessage();
+            }
+        });
+
+        // Créer des confettis
+        function createConfetti() {
+            const colors = ['#e74c3c', '#ff69b4', '#764ba2', '#f39c12', '#3498db'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Initialisation
+        createHearts();
+
+        // Auto-focus sur l'input
+        window.addEventListener('load', () => {
+            document.getElementById('code-input').focus();
+        });
+    </script>
+</body>
+</html>
